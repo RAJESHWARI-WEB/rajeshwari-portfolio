@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { @apply bg-ink text-slate-300 font-sans antialiased; }
+:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }
+
+@layer components {
+  .grad-text { @apply bg-gradient-to-r from-violet-400 via-blue-400 to-cyan-300 bg-clip-text text-transparent; }
+  .grad-bg { @apply bg-gradient-to-r from-violet-600 via-blue-600 to-cyan-500; }
+  .glass { @apply rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-md; }
+  .btn { @apply inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200; }
+  .btn-primary { @apply btn grad-bg text-white shadow-lg shadow-violet-900/40 hover:brightness-110 hover:-translate-y-0.5; }
+  .btn-ghost { @apply btn border border-white/15 text-slate-100 hover:border-cyan-300/60 hover:bg-white/5; }
+  .section { @apply mx-auto max-w-6xl px-5 py-20 sm:py-24; }
+  .badge { @apply rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-200; }
+}
+
+.cursor::after { content: '|'; margin-left: 2px; color: #22d3ee; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.floaty { animation: floaty 6s ease-in-out infinite; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 14s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .floaty, .spin-slow, .cursor::after { animation: none; }
+}
